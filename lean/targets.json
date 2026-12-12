@@ -28,11 +28,11 @@
         "authors": [
           "Jagannath Bhanja"
         ],
-        "locator": "arXiv:2307.03977v2, §4, “Further Remarks,” printed p. 11, definition of the at-most-r sumset and Question 1",
+        "locator": "arXiv:2307.03977v2, Section Four, Further Remarks, printed page eleven, Question One and the preceding definition of the sumset with a cap on the number of distinct summands",
         "path": "README.md",
-        "prior_credit": "In §4, Bhanja gives an increasing chain of hk − h + 1 sums of integers, each using at most two distinct summands. Together with arithmetic progression examples, this gives the same minimum for both sumsets over the integers. The fixed TrureTuring theorem result gives a complete negative answer to the universal question, using the two exact minima 3 and 4 in (Z/2Z)^2 at h = k = 3 and r = 2.",
-        "revision": "56f65555c26e2c79a20cbff50413941b69c40b6e",
-        "sha256": "9274ad41610ce6470a737b0592904993b4385383b203eeb124992a175279fba7"
+        "prior_credit": "In the Further Remarks, Jagannath Bhanja gives an increasing sequence of sums from each nonempty finite set of integers, using at most two distinct values in each sum. Its length is one plus the number of summands times one less than the subset size. A set of consecutive integers attains both minima at that size. Trureturing refutes the universal equality in the direct product of two cyclic groups of order two. For three summands from three-element subsets, the minimum with at most two distinct summand values is three. The ordinary minimum is four.",
+        "revision": "88421338f616933d55a898b0fc826f36c2d8e04a",
+        "sha256": "6a0ef40fe4240297f50e708cc43f43cefa9eb267623f50b0958df2b789e6f8d8"
       },
       "state": "preparing",
       "target_digest": "3416b3dfca9a010289d241dfa6b1c0bcd63f3e73f95dca96a51e88ac150ead04"
