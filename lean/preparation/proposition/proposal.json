@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be an additive abelian group.",
+      "id": "additive-abelian-group",
+      "lean_fragment": "  ∀ (G : Type) [AddCommGroup G] [DecidableEq G] (h k r : ℕ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a finite subset $A\\subseteq G$, let $hA$ be the set of sums of exactly $h$ elements of $A$, allowing repetition.",
+      "id": "ordinary-sumset",
+      "lean_fragment": "noncomputable def BhanjaQ1.hSumset {G : Type*} [AddCommGroup G] [DecidableEq G]\n    (h : ℕ) (A : Finset G) : Finset G :=\n  h • A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $h^{(\\le r)}A$ be the set of sums admitting such a representation with at most $r$ distinct elements of $A$.",
+      "id": "at-most-distinct-sumset",
+      "lean_fragment": "noncomputable def BhanjaQ1.restrictedSumset {G : Type*} [AddCommGroup G] [DecidableEq G]\n    (h r : ℕ) (A : Finset G) : Finset G :=\n  ((Fintype.piFinset fun _ : Fin h => A).filter\n    fun f => (Finset.univ.image f).card ≤ r).image fun f => ∑ i, f i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The parameters $h,k,r$ are natural numbers. Assume $h\\ge 1$, $r\\ge 2$",
+      "id": "positive-length-and-cap",
+      "lean_fragment": "  ∀ (G : Type) [AddCommGroup G] [DecidableEq G] (h k r : ℕ),\n    1 ≤ h → 2 ≤ r → (∃ A : Finset G, A.card = k) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and that $G$ has a subset of exactly $k$ elements. Both minima range over this same nonempty family.",
+      "id": "attainable-cardinality-and-minima",
+      "lean_fragment": "noncomputable def BhanjaQ1.minSize (G : Type*) [AddCommGroup G] [DecidableEq G]\n    (k h : ℕ) : ℕ :=\n  sInf {n | ∃ A : Finset G, A.card = k ∧ (BhanjaQ1.hSumset h A).card = n}\n\n/-- Minimum size of the restricted sumset over all k-element subsets. -/\nnoncomputable def BhanjaQ1.minRestrictedSize (G : Type*) [AddCommGroup G] [DecidableEq G]\n    (k h r : ℕ) : ℕ :=\n  sInf {n | ∃ A : Finset G, A.card = k ∧ (BhanjaQ1.restrictedSumset h r A).card = n}\n\n/-- Bhanja, arXiv:2307.03977v2, §4, printed p. 11, Question 1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (G : Type) [AddCommGroup G] [DecidableEq G] (h k r : ℕ),\n    1 ≤ h → 2 ≤ r → (∃ A : Finset G, A.card = k) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\min_{A\\subseteq G,\\ |A|=k} |h^{(\\le r)}A|\n=\n\\min_{A\\subseteq G,\\ |A|=k} |hA|.\n$$",
+      "id": "universal-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (G : Type) [AddCommGroup G] [DecidableEq G] (h k r : ℕ),\n    1 ≤ h → 2 ≤ r → (∃ A : Finset G, A.card = k) →\n      BhanjaQ1.minRestrictedSize G k h r = BhanjaQ1.minSize G k h",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The additional case $k=0$ has both minima equal to $0$.",
+      "id": "empty-subset-boundary",
+      "lean_fragment": "noncomputable def BhanjaQ1.hSumset {G : Type*} [AddCommGroup G] [DecidableEq G]\n    (h : ℕ) (A : Finset G) : Finset G :=\n  h • A\n\n/-- Sums of exactly h elements of A using at most r distinct elements. -/\nnoncomputable def BhanjaQ1.restrictedSumset {G : Type*} [AddCommGroup G] [DecidableEq G]\n    (h r : ℕ) (A : Finset G) : Finset G :=\n  ((Fintype.piFinset fun _ : Fin h => A).filter\n    fun f => (Finset.univ.image f).card ≤ r).image fun f => ∑ i, f i\n\n/-- Minimum size of the ordinary sumset over all k-element subsets. -/\nnoncomputable def BhanjaQ1.minSize (G : Type*) [AddCommGroup G] [DecidableEq G]\n    (k h : ℕ) : ℕ :=\n  sInf {n | ∃ A : Finset G, A.card = k ∧ (BhanjaQ1.hSumset h A).card = n}\n\n/-- Minimum size of the restricted sumset over all k-element subsets. -/\nnoncomputable def BhanjaQ1.minRestrictedSize (G : Type*) [AddCommGroup G] [DecidableEq G]\n    (k h r : ℕ) : ℕ :=\n  sInf {n | ∃ A : Finset G, A.card = k ∧ (BhanjaQ1.restrictedSumset h r A).card = n}\n\n/-- Bhanja, arXiv:2307.03977v2, §4, printed p. 11, Question 1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (G : Type) [AddCommGroup G] [DecidableEq G] (h k r : ℕ),\n    1 ≤ h → 2 ≤ r → (∃ A : Finset G, A.card = k) →\n      BhanjaQ1.minRestrictedSize G k h r = BhanjaQ1.minSize G k h",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-88421338f616933d55a898b0fc826f36c2d8e04a",
+  "reading": {
+    "en": {
+      "contribution": "The formalization defines the ordinary and capped sumsets by the permitted representations, then compares their least sizes over the same family of subsets. The target keeps the group and the three natural parameters universal, subject to a positive length, a cap of at least two and the existence of a subset of the chosen size.",
+      "credit": "Jagannath Bhanja posed Question One in the Further Remarks and supplied the increasing chain for the integer case. The fixed Trureturing result answers the universal question negatively. In the direct product of two cyclic groups of order two, sums of three terms over three-element subsets have minimum size three with at most two distinct values and ordinary minimum size four.",
+      "motivation": "For finite nonempty sets of integers, an increasing chain of sums using at most two distinct values gives the sharp lower bound for the size of both sumsets. The length of the chain is one plus the number of summands times one less than the subset size, and consecutive integers attain this bound. Bhanja asks whether those two minima also coincide in every additive abelian group.",
+      "statement": "Let $G$ be an additive abelian group. For a finite subset $A\\subseteq G$, let $hA$ be the set of sums of exactly $h$ elements of $A$, allowing repetition. Let $h^{(\\le r)}A$ be the set of sums admitting such a representation with at most $r$ distinct elements of $A$. For every $h\\ge 1$, every $r\\ge 2$, and every cardinality $k$ attained by a finite subset of $G$, does the following equality hold?\n\n$$\n\\min_{A\\subseteq G,\\ |A|=k} |h^{(\\le r)}A|\n=\n\\min_{A\\subseteq G,\\ |A|=k} |hA|.\n$$",
+      "title": "Bhanja’s Question 1 on minimum sumset sizes with a cap on distinct summands"
+    },
+    "zh": {
+      "contribution": "形式化分别定义普通和集和限制不同加数种数的和集，在同一族给定基数的有限子集上取最小基数。命题对群和三个自然数参数作全称量化，条件是加数总数为正、不同加数种数的上限至少为二，且给定的子集基数在群中能够实现。",
+      "credit": "Jagannath Bhanja 在论文的进一步讨论一节提出问题一，并给出整数情形所用的递增序列。固定的 Trureturing 声明用两个二阶循环群的直积否证全称等式。在三元子集上取三个加数，至多使用两种不同的加数时最小基数为三，普通和集的最小基数为四。",
+      "motivation": "在整数的非空有限子集上，Bhanja 用一条递增的和序列给出两类和集大小的共同下界。每个和至多使用两种不同的加数。序列长度等于加数总数与子集基数减一的乘积再加一，取连续整数组成的集合可以同时达到下界。原题追问这两个最小值是否在每个加法阿贝尔群中都相等。",
+      "statement": "设 $G$ 为加法阿贝尔群。对有限子集 $A\\subseteq G$，令 $hA$ 为恰好取 $A$ 中 $h$ 个元素相加所得的和集，允许重复取同一元素。令 $h^{(\\le r)}A$ 为其中可用至多 $r$ 个互不相同的元素作加数表示的和所组成的集合。对任意 $h\\ge 1$、$r\\ge 2$ 以及 $G$ 的有限子集可达到的任意基数 $k$，下列等式是否总成立？\n\n$$\n\\min_{A\\subseteq G,\\ |A|=k} |h^{(\\le r)}A|\n=\n\\min_{A\\subseteq G,\\ |A|=k} |hA|.\n$$",
+      "title": "Bhanja 关于限制不同加数个数时和集最小基数的问题 1"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-190902-4700-BhanjaAtMostDistinctSumsetMinimaQ1",
+  "review_scope": {
+    "boundary_cases": "The ordinary sumset in the paper starts with nonempty subsets. The manuscript also admits size zero: at positive length both sumsets are empty for the only size-zero subset. At length one, or when the cap is at least the length, the allowed representations coincide.",
+    "correspondence": {
+      "conclusion": "For every choice satisfying those hypotheses, the minimum capped cardinality is asserted to equal the minimum ordinary cardinality. Each cardinality is minimized independently over the same family.",
+      "correspondence": "The pointwise repeated sum implements the ordinary sumset. The restricted definition filters all tuples of the fixed length by the size of their image before summing them. A realized cardinality witnesses nonemptiness for each natural-number infimum, so both infima are attained minima.",
+      "definitions": "The Introduction gives the ordinary sumset for a positive number of summands. The Further Remarks gives the capped sumset by requiring a representation of that same length with at most the prescribed number of distinct values.",
+      "hypotheses": "The group is additive and abelian, the length is positive, and the cap is at least two. The prescribed finite-subset size must occur in the group so each minimization has a candidate.",
+      "reviewer": "site-review-pB66qJHBgsrUw7EAWgLUgMe98pZhATlsaK0f3eO_n7Y",
+      "scope": "This is Question One in the Further Remarks of Bhanja’s paper. The inverse question following Theorem Twelve asks about containment in small arithmetic progressions for sets of integers whose at-least sumset is near its lower bound, and has a separate source location.",
+      "source_statement": "Question One on printed page eleven asks whether the two least cardinalities always coincide in any abelian group when both minima range over subsets of the same prescribed size."
+    },
+    "dependencies": "The frozen target imports Mathlib for pointwise finset sums, tuples of fixed finite length, filters, cardinalities and infima of natural-number sets. The cited Trureturing theorem is a separately pinned proof dependency.",
+    "domains": "The proposition binds a group carrier in Lean’s base type universe and three natural numbers. Decidable equality supplies the finite-set operations and is available classically for the group carrier. The group itself can be finite or infinite.",
+    "nonvacuity": "An attainable size supplies a witness to both sets of cardinalities even if the group is infinite. The later disproof uses an admissible group of order four with subsets of size three, a length of three and a cap of two.",
+    "preparer": "site-publication-88421338f616933d55a898b0fc826f36c2d8e04a",
+    "reviewer": "site-review-pB66qJHBgsrUw7EAWgLUgMe98pZhATlsaK0f3eO_n7Y",
+    "source_sha256": "6a0ef40fe4240297f50e708cc43f43cefa9eb267623f50b0958df2b789e6f8d8",
+    "target_digest": "3416b3dfca9a010289d241dfa6b1c0bcd63f3e73f95dca96a51e88ac150ead04"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jagannath Bhanja"
+    ],
+    "locator": "arXiv:2307.03977v2, Section Four, Further Remarks, printed page eleven, Question One and the preceding definition of the sumset with a cap on the number of distinct summands",
+    "path": "README.md",
+    "prior_credit": "In the Further Remarks, Jagannath Bhanja gives an increasing sequence of sums from each nonempty finite set of integers, using at most two distinct values in each sum. Its length is one plus the number of summands times one less than the subset size. A set of consecutive integers attains both minima at that size. Trureturing refutes the universal equality in the direct product of two cyclic groups of order two. For three summands from three-element subsets, the minimum with at most two distinct summand values is three. The ordinary minimum is four.",
+    "revision": "88421338f616933d55a898b0fc826f36c2d8e04a",
+    "sha256": "6a0ef40fe4240297f50e708cc43f43cefa9eb267623f50b0958df2b789e6f8d8"
+  },
+  "source_digest": "6a0ef40fe4240297f50e708cc43f43cefa9eb267623f50b0958df2b789e6f8d8",
+  "sources": {
+    "README.md": {
+      "sha256": "6a0ef40fe4240297f50e708cc43f43cefa9eb267623f50b0958df2b789e6f8d8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Pointwise\n\n/-- Sums of exactly h elements of A, with repetition allowed. -/\nnoncomputable def BhanjaQ1.hSumset {G : Type*} [AddCommGroup G] [DecidableEq G]\n    (h : ℕ) (A : Finset G) : Finset G :=\n  h • A\n\n/-- Sums of exactly h elements of A using at most r distinct elements. -/\nnoncomputable def BhanjaQ1.restrictedSumset {G : Type*} [AddCommGroup G] [DecidableEq G]\n    (h r : ℕ) (A : Finset G) : Finset G :=\n  ((Fintype.piFinset fun _ : Fin h => A).filter\n    fun f => (Finset.univ.image f).card ≤ r).image fun f => ∑ i, f i\n\n/-- Minimum size of the ordinary sumset over all k-element subsets. -/\nnoncomputable def BhanjaQ1.minSize (G : Type*) [AddCommGroup G] [DecidableEq G]\n    (k h : ℕ) : ℕ :=\n  sInf {n | ∃ A : Finset G, A.card = k ∧ (BhanjaQ1.hSumset h A).card = n}\n\n/-- Minimum size of the restricted sumset over all k-element subsets. -/\nnoncomputable def BhanjaQ1.minRestrictedSize (G : Type*) [AddCommGroup G] [DecidableEq G]\n    (k h r : ℕ) : ℕ :=\n  sInf {n | ∃ A : Finset G, A.card = k ∧ (BhanjaQ1.restrictedSumset h r A).card = n}\n\n/-- Bhanja, arXiv:2307.03977v2, §4, printed p. 11, Question 1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (G : Type) [AddCommGroup G] [DecidableEq G] (h k r : ℕ),\n    1 ≤ h → 2 ≤ r → (∃ A : Finset G, A.card = k) →\n      BhanjaQ1.minRestrictedSize G k h r = BhanjaQ1.minSize G k h\n",
+    "state": "preparing",
+    "target_digest": "3416b3dfca9a010289d241dfa6b1c0bcd63f3e73f95dca96a51e88ac150ead04"
+  },
+  "target_id": "proposition"
+}

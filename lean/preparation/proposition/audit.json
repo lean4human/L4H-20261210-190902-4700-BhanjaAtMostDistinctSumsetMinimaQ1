@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both finite and infinite carriers occur in the domain. For a finite carrier, attainable subset sizes stop at the order of the group.",
+      "clause": "additive-abelian-group",
+      "conclusion": "The universal question applies to any such group, so the integer discussion motivates the equality without imposing an integer carrier.",
+      "definitions": "AddCommGroup supplies precisely the commutative group law in additive notation used in the Introduction and in Question One.",
+      "dependencies": "Mathlib provides the additive commutative group structure. Decidable equality is available classically on the carrier.",
+      "hypotheses": "There is no global finiteness assumption on the carrier. Finset requires the individual subsets to be finite and DecidableEq permits finite-set construction.",
+      "nonvacuity": "Groups of positive finite order admit nonempty finite subsets, and the four-element counterexample admits the size used in the cited disproof.",
+      "quantifiers": "The target quantifies over the carrier and its group structure, and then over the length, the subset size and the cap.",
+      "scope_and_credit": "The group notation comes from Bhanja’s Introduction, and the universal group scope comes from Bhanja’s Question One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length one the ordinary sumset is the original subset. At positive length the ordinary sumset of the empty subset is empty.",
+      "clause": "ordinary-sumset",
+      "conclusion": "The definition yields a finite set of resulting group elements, which realizes the ordinary cardinality minimized on the right side.",
+      "definitions": "The pointwise natural scalar action on the finite set is repeated pointwise addition. Each position takes any member of the same subset, permitting repetition.",
+      "dependencies": "Mathlib’s pointwise notation resolves the scalar action on the finset as repeated finite-set addition in the group.",
+      "hypotheses": "The source defines this sumset for positive length. The frozen proposition imposes that condition before comparing the minima.",
+      "nonvacuity": "A nonempty subset supplies a length-matched sum by repeating a member, and the resulting finite set always has a natural-number cardinality.",
+      "quantifiers": "For every permissible length and every finite subset, the ordinary sumset uses all choices of the prescribed number of summands.",
+      "scope_and_credit": "This ordinary sumset is the one defined on printed page one and compared in the Further Remarks.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the cap reaches the length then every tuple passes. At length one and a cap of at least two, the result is the original subset.",
+      "clause": "at-most-distinct-sumset",
+      "conclusion": "A sum belongs to the restricted set if at least one representation passes the cap, even when another representation uses more distinct values.",
+      "definitions": "The tuple finset supplies functions from the length-index set, the filter counts their distinct values, and the final image takes the sum of each admitted tuple.",
+      "dependencies": "Fintype.piFinset, finite images and cardinalities, finite filtering and finite sum implement the three operations in the definition.",
+      "hypotheses": "The advertised cap concerns the cardinality of the image of the tuple. Repeated entries remain available, and their multiplicities do not increase that cardinality.",
+      "nonvacuity": "At positive length any member of a nonempty subset can be repeated throughout the tuple, supplying a restricted sum under the cap in Question One.",
+      "quantifiers": "For each finite subset, length and cap, membership permits some tuple of that length whose entries are all members of the subset.",
+      "scope_and_credit": "The definition is Bhanja’s at-most construction on printed page eleven. The inverse question earlier in the paper uses the at-least construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length one still satisfies the premise. When the cap reaches the length, the distinct-value bound automatically holds for every tuple.",
+      "clause": "positive-length-and-cap",
+      "conclusion": "The equality is asserted for each length and cap that satisfy these lower bounds and for each attainable subset size.",
+      "definitions": "The length counts positions in each sum and the cap bounds the number of distinct values. These parameters have separate functions.",
+      "dependencies": "The two lower bounds are natural-number order comparisons. Neither group finiteness nor an additional comparison between the natural parameters is required.",
+      "hypotheses": "The proposition requires the length to be at least one and the cap at least two. A cap larger than the subset size or length is allowed.",
+      "nonvacuity": "Length three and cap two satisfy the displayed lower bounds and give a case where there is a genuine restriction on the tuples.",
+      "quantifiers": "The length, the prescribed subset size and the cap are universally bound natural numbers. The lower bounds occur under those binders.",
+      "scope_and_credit": "Positive length is fixed in the Introduction. The restriction to caps of at least two is explicit in the sentence introducing Question One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At subset size zero the empty subset is admissible. A size above the order of a finite group is excluded by the existence premise.",
+      "clause": "attainable-cardinality-and-minima",
+      "conclusion": "A nonempty set of natural numbers has an attained least element, so each infimum denotes a genuine minimum with a realizing subset.",
+      "definitions": "Each infimum takes the set of natural cardinalities realized by the appropriate sumset of an admissible finite subset.",
+      "dependencies": "The Mathlib natural-number infimum gives the minimum on each nonempty set of cardinalities, with no need for a finite ambient group.",
+      "hypotheses": "An explicit existence premise ensures the prescribed size is attainable. The same cardinality condition occurs in both sets under the infima.",
+      "nonvacuity": "A witness subset yields one realized ordinary cardinality and one realized capped cardinality, including when the group is infinite.",
+      "quantifiers": "For each admissible group and prescribed size, both minima range over all finite subsets of that size. Each minimum can have its own minimizing subset.",
+      "scope_and_credit": "Question One explicitly asks for minima over subsets of the same size. The Lean existence premise spells out when that family has a member.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality holds when all tuples pass the cap, including when the cap is at least the length. This boundary does not restrict the universal scope.",
+      "clause": "universal-equality",
+      "conclusion": "The claim is equality of the two numerical minima. It permits different minimizing subsets and can be refuted by different minima for one admissible choice.",
+      "definitions": "On the left is the least capped size and on the right is the least ordinary size, each ranging over the same nonempty family of subsets.",
+      "dependencies": "The frozen proposition depends on its four sumset and minimum definitions. The later external result proves the negation of the corresponding fixed claim.",
+      "hypotheses": "The equality is conditional on positive length, a cap at least two and existence of a finite subset of the prescribed size.",
+      "nonvacuity": "The fixed disproof computes minima three and four for length three, cap two and size three in the group of order four used in the citation.",
+      "quantifiers": "The equality is inside all group and parameter quantifiers and after the three premises. The target is the universal positive proposition under consideration.",
+      "scope_and_credit": "Jagannath Bhanja posed the universal equality in Question One. Trureturing supplies the later formal disproof of that same proposition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The author starts the ordinary sumset with nonempty subsets. The manuscript labels the zero-size case as an additional true boundary.",
+      "clause": "empty-subset-boundary",
+      "conclusion": "Both sumsets have cardinality zero on the empty subset and hence both infima are minima of the singleton containing zero.",
+      "definitions": "The empty finset is the unique finset with size zero. A tuple of positive length cannot have all its values in the empty finset.",
+      "dependencies": "Positive pointwise multiples of the empty finset are empty, the corresponding tuple finset is empty, and the natural-number minimum of the singleton is zero.",
+      "hypotheses": "The boundary argument uses positive length. The cap of at least two and the same attainable-size condition are inherited from the main statement.",
+      "nonvacuity": "The empty finset is a witness of attainability, even for the trivial group, so the comparison at size zero is defined and has a value.",
+      "quantifiers": "The subset-size quantifier permits zero in every group. The same length and cap premises continue to apply at that size.",
+      "scope_and_credit": "The zero-size extension follows from the stated definitions and the manuscript identifies it separately from the paper’s nonempty-set presentation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "659610c4e75c35845f475942b01a8de39e1cee4a24176809b4102fbea323b267",
+  "repository": "lean4human/L4H-20261210-190902-4700-BhanjaAtMostDistinctSumsetMinimaQ1",
+  "reviewer_operation": "site-review-pB66qJHBgsrUw7EAWgLUgMe98pZhATlsaK0f3eO_n7Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The Introduction defines the additive abelian group and the ordinary positive-length sumset. The Further Remarks defines the at-most sumset, introduces the cap of at least two, and asks Question One over all subsets of a prescribed size in any abelian group. The clauses account for both sumsets, exact length and repetition, the cap, attainable subset size, both attained minima and their universal equality. The manuscript marks the empty-subset case as an additional true boundary. The question after Theorem Twelve concerns a different sumset and has a separate original passage. The fixed Trureturing theorem refutes the universal equality posed in Question One.",
+  "source_digest": "6a0ef40fe4240297f50e708cc43f43cefa9eb267623f50b0958df2b789e6f8d8",
+  "target_id": "proposition"
+}
