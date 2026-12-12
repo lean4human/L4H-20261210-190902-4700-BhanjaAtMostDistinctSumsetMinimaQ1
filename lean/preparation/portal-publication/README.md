@@ -20,8 +20,36 @@ The portal freezes the statement below and registers the exact [Lean target](../
 
 ## Source or original work
 
-    Jagannath Bhanja, “Sumsets with a minimum number of distinct terms,” Integers 25 (2025), A12. arXiv:2307.03977v2, 10 January 2025. §4, “Further Remarks,” printed p. 11, definition of the at-most-r sumset and Question 1.
+    Jagannath Bhanja, “Sumsets with a minimum number of distinct terms,” Integers 25 (2025), A12. arXiv:2307.03977v2, 10 January 2025. Section Four, Further Remarks, printed page eleven, Question One and the preceding definition of the sumset with a cap on the number of distinct summands.
 
 ## Definitions and assumptions
 
     The parameters $h,k,r$ are natural numbers. Assume $h\ge 1$, $r\ge 2$ and that $G$ has a subset of exactly $k$ elements. Both minima range over this same nonempty family. The additional case $k=0$ has both minima equal to $0$.
+
+## Source attribution
+
+Authors: Jagannath Bhanja
+
+Location: arXiv:2307.03977v2, Section Four, Further Remarks, printed page eleven, Question One and the preceding definition of the sumset with a cap on the number of distinct summands
+
+In the Further Remarks, Jagannath Bhanja gives an increasing sequence of sums from each nonempty finite set of integers, using at most two distinct values in each sum. Its length is one plus the number of summands times one less than the subset size. A set of consecutive integers attains both minima at that size. Trureturing refutes the universal equality in the direct product of two cyclic groups of order two. For three summands from three-element subsets, the minimum with at most two distinct summand values is three. The ordinary minimum is four.
+
+Previous manuscript commit: `56f65555c26e2c79a20cbff50413941b69c40b6e`
+
+## 中文题名
+
+Bhanja 关于限制不同加数个数时和集最小基数的问题 1
+
+## 中文题面
+
+设 $G$ 为加法阿贝尔群。对有限子集 $A\subseteq G$，令 $hA$ 为恰好取 $A$ 中 $h$ 个元素相加所得的和集，允许重复取同一元素。令 $h^{(\le r)}A$ 为其中可用至多 $r$ 个互不相同的元素作加数表示的和所组成的集合。对任意 $h\ge 1$、$r\ge 2$ 以及 $G$ 的有限子集可达到的任意基数 $k$，下列等式是否总成立？
+
+$$
+\min_{A\subseteq G,\ |A|=k} |h^{(\le r)}A|
+=
+\min_{A\subseteq G,\ |A|=k} |hA|.
+$$
+
+## 中文来源说明
+
+Jagannath Bhanja，《Sumsets with a minimum number of distinct terms》，Integers 25（2025），A12。arXiv:2307.03977v2（2025 年 1 月 10 日）。第四节“进一步讨论”，印刷页第十一页，问题一及其前文对限制不同加数个数的和集的定义。
