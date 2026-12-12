@@ -24,6 +24,30 @@
           "value": "Bhanja 在整数情形中比较了两个和集的最小基数，并询问这两个最小值在任意阿贝尔群中是否仍相等。"
         }
       },
+      "review": {
+        "boundary_cases": "The ordinary sumset in the paper starts with nonempty subsets. The manuscript also admits size zero: at positive length both sumsets are empty for the only size-zero subset. At length one, or when the cap is at least the length, the allowed representations coincide.",
+        "correspondence": {
+          "conclusion": "For every choice satisfying those hypotheses, the minimum capped cardinality is asserted to equal the minimum ordinary cardinality. Each cardinality is minimized independently over the same family.",
+          "correspondence": "The pointwise repeated sum implements the ordinary sumset. The restricted definition filters all tuples of the fixed length by the size of their image before summing them. A realized cardinality witnesses nonemptiness for each natural-number infimum, so both infima are attained minima.",
+          "definitions": "The Introduction gives the ordinary sumset for a positive number of summands. The Further Remarks gives the capped sumset by requiring a representation of that same length with at most the prescribed number of distinct values.",
+          "hypotheses": "The group is additive and abelian, the length is positive, and the cap is at least two. The prescribed finite-subset size must occur in the group so each minimization has a candidate.",
+          "reviewer": "site-review-pB66qJHBgsrUw7EAWgLUgMe98pZhATlsaK0f3eO_n7Y",
+          "scope": "This is Question One in the Further Remarks of Bhanja’s paper. The inverse question following Theorem Twelve asks about containment in small arithmetic progressions for sets of integers whose at-least sumset is near its lower bound, and has a separate source location.",
+          "source_statement": "Question One on printed page eleven asks whether the two least cardinalities always coincide in any abelian group when both minima range over subsets of the same prescribed size."
+        },
+        "dependencies": "The frozen target imports Mathlib for pointwise finset sums, tuples of fixed finite length, filters, cardinalities and infima of natural-number sets. The cited Trureturing theorem is a separately pinned proof dependency.",
+        "domains": "The proposition binds a group carrier in Lean’s base type universe and three natural numbers. Decidable equality supplies the finite-set operations and is available classically for the group carrier. The group itself can be finite or infinite.",
+        "evidence": {
+          "audit_sha256": "0d8f2ded4e2c8ec04aa0f7d458889413689b5f42b79f04e4b03bba84cc13565e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "659610c4e75c35845f475942b01a8de39e1cee4a24176809b4102fbea323b267"
+        },
+        "nonvacuity": "An attainable size supplies a witness to both sets of cardinalities even if the group is infinite. The later disproof uses an admissible group of order four with subsets of size three, a length of three and a cap of two.",
+        "preparer": "site-publication-88421338f616933d55a898b0fc826f36c2d8e04a",
+        "reviewer": "site-review-pB66qJHBgsrUw7EAWgLUgMe98pZhATlsaK0f3eO_n7Y",
+        "source_sha256": "6a0ef40fe4240297f50e708cc43f43cefa9eb267623f50b0958df2b789e6f8d8",
+        "target_digest": "3416b3dfca9a010289d241dfa6b1c0bcd63f3e73f95dca96a51e88ac150ead04"
+      },
       "source": {
         "authors": [
           "Jagannath Bhanja"
@@ -34,7 +58,7 @@
         "revision": "88421338f616933d55a898b0fc826f36c2d8e04a",
         "sha256": "6a0ef40fe4240297f50e708cc43f43cefa9eb267623f50b0958df2b789e6f8d8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3416b3dfca9a010289d241dfa6b1c0bcd63f3e73f95dca96a51e88ac150ead04"
     }
   }
